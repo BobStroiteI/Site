@@ -21,6 +21,19 @@ var ResultBlock = document.getElementById("ResultBlock");
 TargetBlock.style.position = "relative";
 TargetBlock.style.height = "200px";
 
+var ClearButton = document.getElementById("ClearButton");
+
+function OnClearClick() {
+    TextInput.value = "";
+    Items = new Map();
+    ResultBlock.innerHTML = "";
+    RenderAll();
+}
+
+ClearButton.addEventListener("click", OnClearClick);
+
+
+
 function IsNumber(Text) {
     if (Text.length === 0) {
         return false;
@@ -200,6 +213,7 @@ function OnTargetDrop(Event) {
 
     if (Left > MaxLeft) {
         Left = MaxLeft;
+        
     }
     if (Left < 0) {
         Left = 0;
@@ -244,3 +258,4 @@ TargetBlock.addEventListener("dragover", OnDragOver);
 TargetBlock.addEventListener("drop", OnTargetDrop);
 SourceBlock.addEventListener("dragover", OnDragOver);
 SourceBlock.addEventListener("drop", OnSourceDrop);
+
