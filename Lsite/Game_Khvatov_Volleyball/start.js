@@ -7,7 +7,14 @@
   var name2Wrap = document.getElementById('name2Wrap');
   var label1 = document.getElementById('label1');
   var errorBox = document.getElementById('formError');
+  var diffWrap = document.getElementById('diffWrap');
   var layer = document.getElementById('floatLayer');
+
+  var foot = document.querySelector('.siteFooter p');
+  if (foot) foot.textContent += ' · start.js v3 (сложность)';
+  window.addEventListener('error', function (ev) {
+    if (errorBox) errorBox.textContent = 'Ошибка скрипта: ' + ev.message;
+  });
 
   for (var i = 0; i < 14; i++) {
     var ball = document.createElement('span');
@@ -32,15 +39,16 @@
   function syncMode() {
     var duel = isDuel();
     name2Wrap.hidden = !duel;
+    if (diffWrap) diffWrap.hidden = duel;
     label1.textContent = duel ? 'Игрок 1 (клавиши WASD)' : 'Имя игрока';
     errorBox.textContent = '';
   }
-
 
   var saved = VBStorage.getSession();
   if (saved) {
     name1.value = saved.name || '';
     name2.value = saved.name2 || '';
+    if (saved.diff && form.elements.diff) form.elements.diff.value = saved.diff;
     if (saved.mode === 'duel') {
       form.elements.mode.value = 'duel';
     }
@@ -76,11 +84,13 @@
       }
     }
 
-    VBStorage.setSession({
+    var session = {
       name: n1,
       name2: duel ? n2 : '',
-      mode: duel ? 'duel' : 'solo'
-    });
-    location.href = 'game.html';
+      mode: duel ? 'duel' : 'solo',
+      diff: duel ? 'easy' : form.elements.diff.value
+    };
+    VBStorage.setSession(session);
+    VBStorage.go('game.html', { session: session });
   });
 })();

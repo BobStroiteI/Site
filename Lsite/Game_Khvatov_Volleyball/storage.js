@@ -25,7 +25,7 @@
     }
   }
 
-  global.VBStorage = {
+  var api = {
     getSession: function () {
       return read(KEY_SESSION, null);
     },
@@ -37,7 +37,13 @@
       return Array.isArray(list) ? list : [];
     },
     addResults: function (entries) {
-      var all = this.getResults().concat(entries);
+      var all = this.getResults();
+      entries.forEach(function (n) {
+        var exists = all.some(function (r) {
+          return r.date === n.date && r.name === n.name && r.score === n.score && r.mode === n.mode;
+        });
+        if (!exists) all.push(n);
+      });
       if (all.length > MAX_RESULTS) {
         all = all.slice(all.length - MAX_RESULTS);
       }
@@ -53,6 +59,24 @@
     },
     setLast: function (last) {
       write(KEY_LAST, last);
+    },
+    go: function (page, payload) {
+      location.href = page + '?d=' + encodeURIComponent(JSON.stringify(payload || {}));
+    },
+    init: function () {
+      var m = /[?&]d=([^&]*)/.exec(location.search);
+      if (!m) return;
+      try {
+        var p = JSON.parse(decodeURIComponent(m[1]));
+        if (p.session && p.session.name) this.setSession(p.session);
+        if (p.last && p.last.entries) {
+          this.setLast(p.last);
+          this.addResults(p.last.entries);
+        }
+      } catch (e) {  }
     }
   };
+
+  global.VBStorage = api;
+  api.init();
 })(window);

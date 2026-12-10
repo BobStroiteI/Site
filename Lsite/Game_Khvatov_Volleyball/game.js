@@ -92,7 +92,7 @@
 
   /*  состояние  */
   var G = {
-    state: 'intro',      // intro | play | pause | between
+    state: 'intro',      
     total: 0,
     passed: 0,
     levelScores: [],
