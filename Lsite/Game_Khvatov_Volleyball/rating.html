@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волейбол — рейтинг</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="siteHeader">
+        <div class="headerContainer">
+            <a class="brand" href="index.html">Волейбол</a>
+            <nav class="menu">
+                <ul>
+                    <li><a href="index.html">Заставка</a></li>
+                    <li><a href="rating.html" class="active">Рейтинг</a></li>
+                    <li><a href="../../index.html">На сайт</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="panel" id="lastPanel" hidden>
+            <h2 id="lastTitle">Итог игры</h2>
+            <div class="tableScroll" id="lastBody"></div>
+            <div class="btnRow">
+                <button type="button" class="btn primary" id="btnAgain">Играть снова</button>
+                <button type="button" class="btn" id="btnNew">Начать с новым именем</button>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Рейтинг игроков</h2>
+            <div class="tabs">
+                <button type="button" class="btn tab active" data-mode="solo">Турнир</button>
+                <button type="button" class="btn tab" data-mode="duel">Дуэль</button>
+            </div>
+            <div class="tableScroll" id="tableWrap"></div>
+            <div class="btnRow" style="justify-content:flex-start">
+                <button type="button" class="btn" id="btnClear">Очистить рейтинг</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="storage.js"></script>
+    <script src="rating.js"></script>
+</body>
+</html>

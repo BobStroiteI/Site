@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волейбол — игра</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="siteHeader">
+        <div class="headerContainer">
+            <a class="brand" href="index.html">Волейбол</a>
+            <nav class="menu">
+                <ul>
+                    <li><a href="index.html">Заставка</a></li>
+                    <li><a href="game.html" class="active">Игра</a></li>
+                    <li><a href="rating.html">Рейтинг</a></li>
+                    <li><a href="../../index.html">На сайт</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="panel hud" id="hud">
+            <div class="hudItem"><span class="hudLabel">Игрок</span><span class="hudValue" id="hudPlayer"></span></div>
+            <div class="hudItem"><span class="hudLabel">Уровень</span><span class="hudValue" id="hudLevel"></span></div>
+            <div class="hudItem"><span class="hudLabel" id="lblTask">Задание</span><span class="hudValue" id="hudTask"></span></div>
+            <div class="hudItem"><span class="hudLabel" id="lblTries">Попытка</span><span class="hudValue" id="hudTries"></span></div>
+            <div class="hudItem"><span class="hudLabel" id="lblScore">Очки</span><span class="hudValue" id="hudScore"></span></div>
+            <div class="hudItem"><span class="hudLabel">Время</span><span class="hudValue" id="hudTime"></span></div>
+            <div class="hudItem"><span class="hudLabel">Скорость игры</span><span class="hudValue" id="hudSpeed"></span></div>
+        </section>
+
+        <section class="stage" id="stage">
+            <canvas id="gameCanvas" width="960" height="540"></canvas>
+            <div class="popLayer" id="popLayer"></div>
+            <div class="overlay" id="overlay" hidden></div>
+        </section>
+
+        <section class="panel controlsBar">
+            <p id="hintText"></p>
+            <div class="btnRow">
+                <button type="button" class="btn" id="btnHint">Подсказка</button>
+                <button type="button" class="btn" id="btnPause">Пауза</button>
+                <button type="button" class="btn" id="btnFinish">Завершить уровень</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="storage.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

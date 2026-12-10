@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волейбол — заставка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="floatLayer" id="floatLayer" aria-hidden="true"></div>
+
+    <header class="siteHeader">
+        <div class="headerContainer">
+            <a class="brand" href="index.html">Волейбол</a>
+            <nav class="menu">
+                <ul>
+                    <li><a href="index.html" class="active">Заставка</a></li>
+                    <li><a href="rating.html">Рейтинг</a></li>
+                    <li><a href="../../index.html">На сайт</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="panel hero">
+            <div class="bigBall"></div>
+            <h1 class="heroTitle">Волейбол</h1>
+            <p class="heroSub">Брось мяч в корзину, перекинь его через сетку и отбей подачу. Есть режим для двух игроков на одной клавиатуре.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Начать игру</h2>
+            <form id="startForm" novalidate>
+                <div class="formGrid">
+                    <label class="modeCard">
+                        <input type="radio" name="mode" value="solo" checked>
+                        <div>
+                            <strong>Турнир, 1 игрок</strong>
+                            <span>Три уровня: корзина, сетка, подача. Очки идут в рейтинг.</span>
+                        </div>
+                    </label>
+                    <label class="modeCard">
+                        <input type="radio" name="mode" value="duel">
+                        <div>
+                            <strong>Дуэль, 2 игрока</strong>
+                            <span>Матч до 7 очков или 2 минуты. Один играет на WASD, другой на стрелках.</span>
+                        </div>
+                    </label>
+                </div>
+
+                <div id="diffWrap">
+                    <p style="margin:18px 0 8px;font-size:20px">Сложность турнира</p>
+                    <div class="formGrid">
+                        <label class="modeCard">
+                            <input type="radio" name="diff" value="easy" checked>
+                            <div>
+                                <strong>Лёгкая</strong>
+                                <span>Базовые условия: корзина ближе и ниже, обычная зона, один мяч в подаче, больше времени и попыток.</span>
+                            </div>
+                        </label>
+                        <label class="modeCard">
+                            <input type="radio" name="diff" value="medium">
+                            <div>
+                                <strong>Средняя</strong>
+                                <span>Корзина дальше и выше, зона меньше, 2 мяча в подаче, на 1 задание больше, меньше времени и попыток.</span>
+                            </div>
+                        </label>
+                        <label class="modeCard">
+                            <input type="radio" name="diff" value="hard">
+                            <div>
+                                <strong>Сложная</strong>
+                                <span>Корзина ещё дальше и выше, зона маленькая и движется, 3 мяча по очереди, на 2 задания больше, мало времени и попыток.</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="name1" id="label1">Имя игрока</label>
+                    <input type="text" id="name1" maxlength="16" autocomplete="off" placeholder="От 2 до 16 символов">
+                </div>
+
+                <div class="field" id="name2Wrap" hidden>
+                    <label for="name2">Игрок 2 (клавиши стрелок)</label>
+                    <input type="text" id="name2" maxlength="16" autocomplete="off" placeholder="От 2 до 16 символов">
+                </div>
+
+                <p class="formError" id="formError" role="alert"></p>
+
+                <div class="btnRow" style="justify-content:flex-start">
+                    <button type="submit" class="btn primary">Начать игру</button>
+                    <a href="rating.html"><button type="button" class="btn">Открыть рейтинг</button></a>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Как играть</h2>
+            <div class="rulesGrid">
+                <div class="ruleBox">
+                    <h3>Уровень 1. Корзина</h3>
+                    <p>Стрелки вверх и вниз меняют угол броска. Удерживай Пробел: сила растёт и убывает. Отпусти Пробел, чтобы бросить.</p>
+                    <p>Слабый бросок не долетит, сильный перелетит корзину.</p>
+                </div>
+                <div class="ruleBox">
+                    <h3>Уровень 2. Сетка</h3>
+                    <p>Зажми мяч мышью, оттяни назад и вниз, отпусти. Мяч должен перелететь сетку и приземлиться в жёлтую зону. Правая кнопка мыши отменяет натяжение.</p>
+                </div>
+                <div class="ruleBox">
+                    <h3>Уровень 3. Подача</h3>
+                    <p>Пушка справа подаёт мячи. Беги на A / D или стрелках, прыгай на W, стрелке вверх или Пробеле. Отбей мяч на чужую половину и не вылети за линию.</p>
+                </div>
+                <div class="ruleBox">
+                    <h3>Очки и время</h3>
+                    <p>За попадание очки умножаются на номер уровня, за промахи и подсказки списываются штрафы. С каждым уровнем игра идёт быстрее, а на каждый уровень даётся лимит времени.</p>
+                    <p>Подсказка: двойной щелчок по полю или клавиша H. Пауза: P или Esc.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="siteFooter">
+        <p>Игровой модуль Game_Khvatov_Volleyball</p>
+    </footer>
+
+    <script src="storage.js"></script>
+    <script src="start.js"></script>
+</body>
+</html>
