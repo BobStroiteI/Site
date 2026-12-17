@@ -49,6 +49,7 @@
     name1.value = saved.name || '';
     name2.value = saved.name2 || '';
     if (saved.diff && form.elements.diff) form.elements.diff.value = saved.diff;
+    if (saved.level && form.elements.level) form.elements.level.value = String(saved.level);
     if (saved.mode === 'duel') {
       form.elements.mode.value = 'duel';
     }
@@ -88,7 +89,8 @@
       name: n1,
       name2: duel ? n2 : '',
       mode: duel ? 'duel' : 'solo',
-      diff: duel ? 'easy' : form.elements.diff.value
+      diff: duel ? 'easy' : form.elements.diff.value,
+      level: duel ? 1 : (Number(form.elements.level.value) || 1)
     };
     VBStorage.setSession(session);
     VBStorage.go('game.html', { session: session });

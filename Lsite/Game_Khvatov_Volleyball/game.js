@@ -685,11 +685,14 @@
       var zw = Math.max(26, (rand(62, 90) - idx * 5) * DIFF.zoneMult);
       var amp = DIFF.zoneMove ? 70 : 0;
       e.t = {
-        netTop: FLOOR - rand(130, 190),
+        netBaseTop: FLOOR - rand(150, 180), netAmp: 38,
+        netOmega: rand(1.2, 1.6), netPhase: rand(0, TAU),
+        netTop: 0,
         zw: zw, amp: amp, omega: rand(1.0, 1.5), phase: rand(0, TAU),
         zc0: rand(NET_X + 40 + zw + amp, COURT_R - 10 - zw - amp), zc: 0
       };
       e.zt = 0;
+      e.t.netTop = e.t.netBaseTop + Math.sin(e.t.netPhase) * e.t.netAmp;
       e.t.zc = zoneAt(e.t, 0);
       e.bx = rand(110, 400);
       e.wob = 0;
@@ -812,6 +815,7 @@
         if (e.hintT <= 0) e.hint = null;
       }
       e.zt += dt;
+      e.t.netTop = e.t.netBaseTop + Math.sin(e.zt * e.t.netOmega + e.t.netPhase) * e.t.netAmp;
       e.t.zc = zoneAt(e.t, e.zt);
       if (e.wob > 0) e.wob = Math.max(0, e.wob - dt * 2);
       if (e.phase === 'flight') {
@@ -1648,6 +1652,6 @@
 
 
   if (DUEL) startDuel();
-  else startLevel(0);
+  else startLevel(Math.max(0, Math.min(LEVELS.length - 1, (Number(session.level) || 1) - 1)));
   requestAnimationFrame(frame);
 })();
